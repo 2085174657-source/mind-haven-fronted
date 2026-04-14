@@ -1,0 +1,52 @@
+// 响应式混入
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: 576px) { @content; }
+  }
+  @if $breakpoint == 'md' {
+    @media (max-width: 768px) { @content; }
+  }
+  @if $breakpoint == 'lg' {
+    @media (max-width: 992px) { @content; }
+  }
+  @if $breakpoint == 'xl' {
+    @media (max-width: 1200px) { @content; }
+  }
+}
+
+// Flexbox 居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 文本截断
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本截断
+@mixin text-truncate-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// 渐变背景
+@mixin gradient-bg($start-color, $end-color, $direction: 135deg) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}
+
+// 卡片悬浮效果
+@mixin card-hover {
+  transition: all var(--transition-medium);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+}
